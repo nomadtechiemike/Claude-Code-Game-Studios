@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-02-13
 
-> **Editor newer than 6.3?** This file covers 2022 LTS to 6.3. Also read `changes-6.4-to-6.7.md` in this folder for 6.4 to 6.7.
+> **The pin is 6.7 LTS.** This file covers 2022 LTS to 6.3 and has not been rewritten for 6.7. Also read `changes-6.4-to-6.7.md` in this folder for 6.4 to 6.7, which wins where they differ.
 
 Quick lookup table for deprecated APIs and their replacements.
 Format: **Don't use X** → **Use Y instead**

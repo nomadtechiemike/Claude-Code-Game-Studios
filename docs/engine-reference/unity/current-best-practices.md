@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-02-13
 
-> **Editor newer than 6.3?** Read `changes-6.4-to-6.7.md` in this folder too; some patterns below changed after 6.3.
+> **The pin is 6.7 LTS.** The patterns below were written for 6.3; read `changes-6.4-to-6.7.md` in this folder too, because some patterns below changed after 6.3.
 
 Modern Unity 6 patterns that may not be in the LLM's training data.
 These are production-ready recommendations as of Unity 6.3 LTS.
@@ -11,9 +11,10 @@ These are production-ready recommendations as of Unity 6.3 LTS.
 
 ## Project Setup
 
-### Use Unity 6.3 LTS for Production
-- **Supported Update releases** (6.4+): Latest features, supported only until the next one ships
-- **LTS** (6.3): Production-ready, 2-year support (until Dec 2027)
+### Use an LTS release for Production
+- **Supported Update releases** (6.4 to 6.6, now past): supported only until the next one shipped
+- **LTS 6.7** (Dec 9, 2026): the template's pin. Two years of support per Unity's announcement; no exact end date found, roughly Dec 2028
+- **LTS 6.3**: still supported until Dec 2027; fine for projects already on it
 
 ### Choose the Right Render Pipeline
 - **URP (Universal)**: Mobile, cross-platform, good performance ✅ Recommended for most games

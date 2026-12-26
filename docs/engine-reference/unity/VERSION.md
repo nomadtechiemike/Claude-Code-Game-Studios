@@ -2,12 +2,12 @@
 
 | Field | Value |
 |-------|-------|
-| **Engine Version** | Unity 6.3 LTS |
+| **Engine Version** | Unity 6.7 LTS |
 | **Installed at pin time** | NOT DETERMINED — `/setup-engine` §3 probes the installed editor and records the result here. |
-| **Release Date** | December 2025 |
-| **Latest editor on the pinned line** | 6000.3.26f1 (Oct 8, 2026) |
-| **Project Pinned** | 2026-02-13 |
-| **Last Docs Verified** | 2026-10-17 (release timeline, newer releases, latest 6.3 LTS editor); 2026-02-13 (rest of directory) |
+| **Release Date** | December 9, 2026 (6000.7.0f1) |
+| **Latest editor on the pinned line** | 6000.7.1f1 seen in use (release date not checked) |
+| **Project Pinned** | 2026-12-26 (was 6.3 LTS, pinned 2026-02-13) |
+| **Last Docs Verified** | 2026-12-26 (6.7 LTS status, WebGL2 default, 6.4 to 6.7 changes in `changes-6.4-to-6.7.md`); 2026-02-13 (rest of directory, which describes 2022 LTS to 6.3) |
 | **LLM Knowledge Cutoff** | May 2025 |
 
 ## Knowledge Gap Warning
@@ -51,8 +51,13 @@ version-qualified claim** — `NOT DETERMINED` means the gap is unknown, not abs
 > still names 6.3 "Latest LTS release" and does not mention 6.7; it looks stale.
 > The blog also says Unity 7 is due early 2027. The docs list a 7000.0 beta.
 
-**The pin has not been changed: it is still Unity 6.3 LTS, which is no longer the newest LTS now that 6.7 LTS has shipped. Moving the pin to 6.7 is the project owner's decision, made through `/setup-engine`.** These are
-Supported Update releases that shipped after it. Nothing else in this directory
+**The pin is Unity 6.7 LTS (moved from 6.3 LTS on 2026-12-26).** Most files in this
+directory (`breaking-changes.md`, `deprecated-apis.md`, `current-best-practices.md`,
+`PLUGINS.md`, `modules/`) were written for 2022 LTS to 6.3 and have NOT been rewritten
+for 6.7. For a 6.7 project read them together with `changes-6.4-to-6.7.md`, which
+records what changed in 6.4, 6.5, 6.6 and 6.7. Where the two disagree, the newer file
+wins. Anything in neither is unconfirmed until checked against Unity's docs for 6.7.
+The 6.4 to 6.6 releases were Supported Update releases that shipped after 6.3 LTS. Nothing else in this directory
 covers their APIs, so treat any 6.4+ API as unconfirmed until checked against
 Unity's docs for that release. 6.0 LTS support ended in October 2026.
 
@@ -77,8 +82,8 @@ supported "until the next release - in this case 6.7 - arrives" and that it
 come from Unity's release API
 https://services.api.unity.com/unity/editor/release/v1/releases (6.3 LTS first
 editor 6000.3.0f1 on Dec 3, 2025; latest 6000.3.26f1 on Oct 8, 2026). Upgrading
-the pin is a decision for when 6.7 LTS ships (it did, Dec 9, 2026) and `/setup-engine` re-pins; until
-then new projects stay on 6.3 LTS.
+the pin moved to 6.7 LTS on 2026-12-26, after it shipped on Dec 9, 2026. Projects already on
+6.3 LTS are supported until December 2027 and can stay on it.
 
 ## Unity 6 Releases Before the Cutoff
 
