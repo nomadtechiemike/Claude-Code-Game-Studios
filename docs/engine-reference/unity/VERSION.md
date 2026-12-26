@@ -72,6 +72,12 @@ and Addressables 5.0.0 into the scratch project (25 compiled, 2 do not parse sta
 attribute that does not exist. The rest of the errors came from samples that omit their
 `using` lines or refer to types defined in other blocks, or from the deliberate "old API"
 examples.
+
+That compile is now a script: `bash .claude/scripts/unity-sample-check.sh` (see its header; add
+`--package com.unity.netcode.gameobjects@3.3.0 --package com.unity.addressables@5.0.0` to include
+the samples that need those packages, which downloads them). Re-run it when these docs change or
+the pinned editor moves. Run on the docs as they were before the fixes above, it finds the three
+real errors; run on the current docs with those two packages, it reports no API errors.
 The 6.4 to 6.6 releases were Supported Update releases that shipped after 6.3 LTS. Nothing else in this directory
 covers their APIs, so treat any 6.4+ API as unconfirmed until checked against
 Unity's docs for that release. 6.0 LTS support ended in October 2026.

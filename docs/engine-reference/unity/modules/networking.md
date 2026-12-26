@@ -67,6 +67,7 @@ using Unity.Netcode;
 public class GameManager : NetworkBehaviour {
     public GameObject playerPrefab;
 
+    // sample-check: skip (the NGO 2.x form; it does not compile on 3.x)
     // NGO 2.x. On NGO 3.x (Unity 6.7) use:
     // [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     [ServerRpc(RequireOwnership = false)]
