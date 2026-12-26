@@ -1,6 +1,8 @@
 # Unity 6.3 — Addressables
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** Unity's 6.7 package list gives Addressables **5.0** (a Released package), not 2.0. I did not find what changed between 2.x and 5.0 for the load and instantiate APIs, so this file, written for 2.0, is not confirmed for 5.0. Check the package's own changelog before relying on it. Loading failures: see `breaking-changes.md` for the unconfirmed throwing claim.
 **Status:** Production-Ready
 **Package:** `com.unity.addressables` (Package Manager)
 

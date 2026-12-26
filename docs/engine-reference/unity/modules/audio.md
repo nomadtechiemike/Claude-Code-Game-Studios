@@ -1,6 +1,8 @@
 # Unity 6.3 — Audio Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** 6.7 turns a group of old audio APIs into compile errors (`AudioClip.Create` with `_3D`, `isReadyToPlay`, `GetOutputData(int, int)`, `SetDSPBufferSize` and others); the list is in `changes-6.4-to-6.7.md`. The rest of this file was not re-checked.
 **Knowledge Gap:** Unity 6 audio mixer improvements
 
 ---

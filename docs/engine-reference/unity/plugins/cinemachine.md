@@ -1,6 +1,8 @@
 # Unity 6.3 — Cinemachine
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** Cinemachine is a Core package from Unity 6.6, distributed with the editor; the Package Manager version matches the editor, so there is no separate 3.0+ install on 6.7 (Unity's Cinemachine manual says so). The `Unity.Cinemachine` / `CinemachineCamera` names in this file were not re-confirmed against 6.7 pages. Cinemachine 2 projects auto-upgrade to 3 on 6.6+.
 **Status:** Production-Ready
 **Package:** `com.unity.cinemachine` v3.0+ (Package Manager)
 
@@ -29,7 +31,7 @@ Many API names and components changed.
 
 1. `Window > Package Manager`
 2. Unity Registry > Search "Cinemachine"
-3. Install `Cinemachine` (version 3.0+)
+3. Install `Cinemachine` (version 3.0+). On Unity 6.6 and later it is a Core package: nothing to install, and the version matches the editor
 
 ---
 

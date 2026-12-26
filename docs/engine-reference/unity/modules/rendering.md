@@ -1,6 +1,8 @@
 # Unity 6.3 — Rendering Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** Confirmed on Unity's 6.7 pages: URP is a Core package at 17.7 (Shader Graph and VFX Graph 17.7 too); the Built-In Render Pipeline is deprecated but supported "through the full Unity 6.7 LTS lifecycle"; and in a Render Graph pass you read the camera colour through `UniversalResourceData.activeColorTexture`. URP Compatibility Mode was removed in 6.4, so custom passes must use Render Graph. Everything else here was not re-checked.
 **Knowledge Gap:** LLM trained on Unity 2022 LTS; Unity 6 has major rendering changes
 
 ---
@@ -208,8 +210,11 @@ Graphics.RenderMeshInstanced(
 var cameraData = frameData.Get<UniversalCameraData>();
 var camera = cameraData.camera;
 
-// Access render targets
-var colorTarget = cameraData.renderer.cameraColorTargetHandle;
+// Access render targets inside RecordRenderGraph (documented route, 6.7):
+var resourceData = frameData.Get<UniversalResourceData>();
+var colorTarget = resourceData.activeColorTexture;
+// The old `cameraData.renderer.cameraColorTargetHandle` is not used in Unity's
+// 6.7 Render Graph pass example; do not assume it is valid inside RecordRenderGraph.
 ```
 
 ### Screen-Space Effects

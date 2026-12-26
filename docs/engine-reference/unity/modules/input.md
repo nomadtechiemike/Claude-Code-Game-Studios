@@ -1,6 +1,8 @@
 # Unity 6.3 — Input Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** The Input System is a Core package in 6.7, with a version that matches the editor (use 1.x on 6.6 and earlier); the `@1.11` doc links below are for the older line. `Input.location`, `Input.compass` and `Input.deviceOrientation` are deprecated in 6.7 in favour of Input System sensors. The rest of this file was not re-checked.
 **Knowledge Gap:** Unity 6 uses new Input System (legacy Input deprecated)
 
 ---

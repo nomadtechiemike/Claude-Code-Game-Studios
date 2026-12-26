@@ -1,7 +1,9 @@
 # Unity 6.3 — DOTS / Entities (ECS)
 
 **Last verified:** 2026-02-13
-**Status:** Production-Ready (Entities 1.3+, Unity 6.3 LTS)
+
+> **6.7 check (2026-12-26):** Entities, Entities Graphics, Collections and Unity Physics are Core packages at version 6.7 (matching the editor), not 1.3. `ISystem`, `SystemAPI.Query` and `IJobEntity` as used below are the current style; `Entities.ForEach`, `IAspect`, `PlaybackPolicy` and managed `SubScene` are gone (see `changes-6.4-to-6.7.md`). Other API details in this file were not re-checked.
+**Status:** Production-Ready on 6.3 LTS (Entities 1.3+); a Core package matching the editor on 6.7
 **Package:** `com.unity.entities` (Package Manager)
 
 ---

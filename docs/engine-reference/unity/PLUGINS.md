@@ -2,6 +2,8 @@
 
 **Last verified:** 2026-02-13
 
+> **6.7 check (2026-12-26):** package versions in Unity 6.7, from Unity's own package lists ([Core](https://docs.unity.com/en-us/engine/6000.7/manual/packages-list/packages-all/pack-core), [Released](https://docs.unity.com/en-us/engine/6000.7/manual/packages-list/packages-all/pack-safe)). **Core packages (version matches the editor, 6.7):** Entities, Entities Graphics, Collections, Input System, Cinemachine, Unity Physics, Timeline, Animation Rigging. **Core with their own numbers:** uGUI 2.7, URP / Shader Graph / VFX Graph 17.7. **Released:** Addressables 5.0, Netcode for GameObjects 3.3 (needs 6.7; pulls in Netcode for Entities 7.x), ProBuilder 6.1, Splines 2.9, Recorder 5.1, AI Navigation 2.0, Sentis 2.6 (package id now `com.unity.ai.inference`). **Not found on those two pages:** Mathematics, Burst, UI Toolkit. The `@1.11`, `@1.3`, `@3.0` documentation links in this file are the 6.3-era versions; for 6.7 use the lists above. Status labels (Production-Ready, Preview) were not re-checked, except that Sentis is listed under Released, not Preview.
+
 This document indexes **optional packages and systems** available in Unity 6.3 LTS.
 These are NOT part of the core engine but are commonly used for specific game types.
 
@@ -191,8 +193,8 @@ These are NOT part of the core engine but are commonly used for specific game ty
 
 ### ⚠️ Sentis (Neural Network Inference)
 - **Purpose:** Run neural networks in Unity (AI inference)
-- **Status:** Preview
-- **Package:** `com.unity.sentis`
+- **Status:** Preview on 6.3; listed as a Released package in 6.7
+- **Package:** `com.unity.ai.inference` (was `com.unity.sentis`; version 2.6 in Unity 6.7)
 - **Official:** https://docs.unity3d.com/Packages/com.unity.sentis@2.0/manual/index.html
 
 ---

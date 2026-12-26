@@ -1,6 +1,8 @@
 # Unity 6.3 — Animation Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** Timeline and Animation Rigging are Core packages in 6.7. The Playables delay APIs (`SetDelay`, `OnBehaviourDelay`) were removed in 6.7; see `changes-6.4-to-6.7.md`. The rest of this file was not re-checked.
 **Knowledge Gap:** Unity 6 animation improvements, Timeline enhancements
 
 ---

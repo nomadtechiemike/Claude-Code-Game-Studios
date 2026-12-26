@@ -1,6 +1,8 @@
 # Unity 6.3 — Navigation Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** AI Navigation (`com.unity.ai.navigation`) is a Released package at 2.0 for 6.7. The 6.7 upgrade guide makes `UnityEngine.Experimental.AI` obsolete and adds `NavWorld` (namespace `Unity.AI.Navigation.LowLevel`) as the low-level query API; it does not describe it as a replacement for `NavMeshAgent`. I could not read a 6.7 navigation manual page, so the `NavMeshAgent` / `NavMeshSurface` examples below are not re-confirmed for 6.7; nothing read says they were removed. The old low-level names (`NavMeshQuery`, `NavMeshWorld`, `PolygonId`...) are listed in `changes-6.4-to-6.7.md`.
 **Knowledge Gap:** Unity 6 NavMesh improvements
 
 ---

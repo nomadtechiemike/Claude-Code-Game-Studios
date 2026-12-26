@@ -57,6 +57,12 @@ directory (`breaking-changes.md`, `deprecated-apis.md`, `current-best-practices.
 for 6.7. For a 6.7 project read them together with `changes-6.4-to-6.7.md`, which
 records what changed in 6.4, 6.5, 6.6 and 6.7. Where the two disagree, the newer file
 wins. Anything in neither is unconfirmed until checked against Unity's docs for 6.7.
+On 2026-12-26 each file in `modules/`, `plugins/` and `PLUGINS.md` got a "6.7 check"
+note under its title. It says what was confirmed against Unity's 6.7 pages (package
+versions, NGO 3.x RPC changes, the URP Render Graph colour target, Built-In Render
+Pipeline status), what could not be confirmed (the PhysX version, `NavMeshAgent`
+on 6.7, Addressables 5.0 API changes) and what was not re-checked. The code samples
+were read, not compiled.
 The 6.4 to 6.6 releases were Supported Update releases that shipped after 6.3 LTS. Nothing else in this directory
 covers their APIs, so treat any 6.4+ API as unconfirmed until checked against
 Unity's docs for that release. 6.0 LTS support ended in October 2026.

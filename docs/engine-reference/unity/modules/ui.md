@@ -1,6 +1,8 @@
 # Unity 6.3 — UI Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** uGUI (`com.unity.ugui`) is a Core package at 2.7 in 6.7. Behaviour changes in 6.6 and 6.7 (legacy UXML `Factory`/`Traits` removed, TSS theme selectors overriding built-in styles) are in `changes-6.4-to-6.7.md`. The examples below were not re-checked.
 **Knowledge Gap:** Unity 6 UI Toolkit is production-ready for runtime UI
 
 ---

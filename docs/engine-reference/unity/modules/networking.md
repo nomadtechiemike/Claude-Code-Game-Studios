@@ -1,6 +1,8 @@
 # Unity 6.3 — Networking Module Reference
 
 **Last verified:** 2026-02-13
+
+> **6.7 check (2026-12-26):** Unity's 6.7 package list gives Netcode for GameObjects **3.3**. NGO 3.x needs Unity 6.7 or later and depends on Netcode for Entities (`com.unity.netcode`, 7.x; its GameObject integration is marked experimental). The runtime namespace stays `Unity.Netcode`; `NetworkBehaviour`, `NetworkVariable` and `NetworkManager` work as in 2.x. `[ServerRpc(RequireOwnership = ...)]` is now a compile error (CS0619): use `[Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]` (was `RequireOwnership = true`) or `RpcInvokePermission.Everyone` (was `false`). Also compile errors: `NetworkObject.IsSceneObject` (use `InScenePlaced`) and `CommandLineOptions.Instance`. Source: the NGO 3.0 upgrade guide and the Unity 6.7 upgrade guide. On 6.3 or earlier, stay on NGO 2.x and the examples as written. No page read marks NGO as "recommended"; the word below is from the older text.
 **Knowledge Gap:** Unity 6 uses Netcode for GameObjects (UNet deprecated)
 
 ---
@@ -65,6 +67,8 @@ using Unity.Netcode;
 public class GameManager : NetworkBehaviour {
     public GameObject playerPrefab;
 
+    // NGO 2.x. On NGO 3.x (Unity 6.7) use:
+    // [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     [ServerRpc(RequireOwnership = false)]
     public void SpawnPlayerServerRpc(ulong clientId) {
         GameObject player = Instantiate(playerPrefab);
