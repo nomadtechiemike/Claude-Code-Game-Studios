@@ -66,9 +66,9 @@ on 6.7, Addressables 5.0 API changes) and what was not re-checked. The C# sample
 6000.7.1f1 (2026-12-26): 189 blocks, of which 151 compiled in some form. A block with
 an undefined variable is only partly checked, because calls on that variable are not
 validated. 8 blocks did not parse standalone. 27 blocks that use Netcode for
-GameObjects or Addressables were not compiled, because those packages were not
-installed. Real errors found and fixed: `MultiAimConstraint.data.sourceObjects[0] = ...`
-(CS1612), `PhysicsSystem` (not a type; `PhysicsSystemGroup`), and a `[GenerateSerializer]`
+GameObjects or Addressables were compiled in a second pass, after installing NGO 3.3.0
+and Addressables 5.0.0 into the scratch project (25 compiled, 2 do not parse standalone). Real errors found and fixed: `MultiAimConstraint.data.sourceObjects[0] = ...`
+(CS1612), `[ServerRpc(RequireOwnership = ...)]` on NGO 3.x (CS0619, annotated), two missing `using` lines in Addressables samples, `PhysicsSystem` (not a type; `PhysicsSystemGroup`), and a `[GenerateSerializer]`
 attribute that does not exist. The rest of the errors came from samples that omit their
 `using` lines or refer to types defined in other blocks, or from the deliberate "old API"
 examples.

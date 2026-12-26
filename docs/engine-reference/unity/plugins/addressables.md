@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-02-13
 
-> **6.7 check (2026-12-26):** Unity's 6.7 package list gives Addressables **5.0** (a Released package), not 2.0. I did not find what changed between 2.x and 5.0 for the load and instantiate APIs, so this file, written for 2.0, is not confirmed for 5.0. Check the package's own changelog before relying on it. Loading failures: see `breaking-changes.md` for the unconfirmed throwing claim.
+> **6.7 check (2026-12-26):** Unity's 6.7 package list gives Addressables **5.0** (a Released package), not 2.0. I did not find what changed between 2.x and 5.0 in Unity's docs, but the samples in this file were compiled against Addressables 5.0.0 on editor 6000.7.1f1 (2026-12-26) and the API calls compiled; two samples were missing a `using` line, now added. Compiling does not show that behaviour is unchanged. Loading failures: see `breaking-changes.md` for the unconfirmed throwing claim.
 **Status:** Production-Ready
 **Package:** `com.unity.addressables` (Package Manager)
 
@@ -266,6 +266,7 @@ public class EnemySpawner : MonoBehaviour {
 
 ```csharp
 using UnityEngine.SceneManagement;
+using UnityEngine.ResourceManagement.ResourceProviders; // SceneInstance
 
 async void LoadScene() {
     AsyncOperationHandle<SceneInstance> handle = Addressables.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
@@ -286,6 +287,8 @@ async void LoadScene() {
 ### Lazy Loading (Load on Demand)
 
 ```csharp
+using System.Threading.Tasks; // Task<T>
+
 Dictionary<string, AsyncOperationHandle<GameObject>> loadedAssets = new();
 
 async Task<GameObject> GetAsset(string key) {
