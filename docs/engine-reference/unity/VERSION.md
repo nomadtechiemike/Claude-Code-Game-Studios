@@ -61,8 +61,17 @@ On 2026-12-26 each file in `modules/`, `plugins/` and `PLUGINS.md` got a "6.7 ch
 note under its title. It says what was confirmed against Unity's 6.7 pages (package
 versions, NGO 3.x RPC changes, the URP Render Graph colour target, Built-In Render
 Pipeline status), what could not be confirmed (the PhysX version, `NavMeshAgent`
-on 6.7, Addressables 5.0 API changes) and what was not re-checked. The code samples
-were read, not compiled.
+on 6.7, Addressables 5.0 API changes) and what was not re-checked. The C# samples in
+`modules/`, `plugins/` and the three top-level files were then compiled against editor
+6000.7.1f1 (2026-12-26): 189 blocks, of which 151 compiled in some form. A block with
+an undefined variable is only partly checked, because calls on that variable are not
+validated. 8 blocks did not parse standalone. 27 blocks that use Netcode for
+GameObjects or Addressables were not compiled, because those packages were not
+installed. Real errors found and fixed: `MultiAimConstraint.data.sourceObjects[0] = ...`
+(CS1612), `PhysicsSystem` (not a type; `PhysicsSystemGroup`), and a `[GenerateSerializer]`
+attribute that does not exist. The rest of the errors came from samples that omit their
+`using` lines or refer to types defined in other blocks, or from the deliberate "old API"
+examples.
 The 6.4 to 6.6 releases were Supported Update releases that shipped after 6.3 LTS. Nothing else in this directory
 covers their APIs, so treat any 6.4+ API as unconfirmed until checked against
 Unity's docs for that release. 6.0 LTS support ended in October 2026.

@@ -155,7 +155,12 @@ ikConstraint.weight = 1f; // 0-1 blend
 ```csharp
 // Character looks at target
 MultiAimConstraint aimConstraint = rig.GetComponentInChildren<MultiAimConstraint>();
-aimConstraint.data.sourceObjects[0] = new WeightedTransform(targetTransform, 1f);
+// `data` and `sourceObjects` are returned by value, so editing an element in place
+// does not compile (CS1612, checked on Unity 6.7). Copy, edit, assign back:
+var sources = aimConstraint.data.sourceObjects;
+sources.SetTransform(0, targetTransform);
+sources.SetWeight(0, 1f);
+aimConstraint.data.sourceObjects = sources;
 ```
 
 ---

@@ -54,16 +54,14 @@ public async Task<GameObject> LoadEnemyAsync(string key) {
 }
 ```
 
-### Use Source Generators for Serialization (Unity 6+)
+### Source-Generated Serialization — claim removed
 
-```csharp
-// ✅ Source-generated serialization (faster, less reflection)
-[GenerateSerializer]
-public partial struct PlayerStats : IComponentData {
-    public int Health;
-    public int Mana;
-}
-```
+This section used to show a `[GenerateSerializer]` attribute on an `IComponentData` struct.
+That attribute does not exist: a search of every C# file in the packages bundled with
+the 6.7 editor finds no `GenerateSerializer`, and the sample did not compile (CS0246,
+checked 2026-12-26). Do not emit it. For ECS data, a plain `IComponentData` struct needs
+no attribute. Other serialization options (the `com.unity.serialization` package,
+`[SerializeField]`, `JsonUtility`) were not checked here.
 
 ---
 

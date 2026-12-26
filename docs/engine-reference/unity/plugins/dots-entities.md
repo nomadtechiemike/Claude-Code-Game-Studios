@@ -330,10 +330,10 @@ foreach (var position in
 ### Explicit Ordering
 
 ```csharp
-[UpdateBefore(typeof(PhysicsSystem))]
+[UpdateBefore(typeof(PhysicsSystemGroup))] // using Unity.Physics.Systems; `PhysicsSystem` is not a type in Unity Physics 6.7
 public partial struct InputSystem : ISystem { }
 
-[UpdateAfter(typeof(PhysicsSystem))]
+[UpdateAfter(typeof(PhysicsSystemGroup))]
 public partial struct RenderSystem : ISystem { }
 ```
 
