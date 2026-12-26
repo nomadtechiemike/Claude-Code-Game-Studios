@@ -195,7 +195,7 @@ Up to 1024 physics worlds (was 128), `Light2DProvider` and `ShadowShape2DProvide
 
 - 6.6: new projects default Enter Play Mode to "Reload Scene only"; `[AutoStaticsCleanup]` /
   `[NoAutoStaticsCleanup]` attributes. Seen only in a summary of the 6.6 page.
-- 6.6: WebGPU leaves experimental status. Seen only in a summary.
+- 6.6: WebGPU leaves experimental status. The 6.7 comparison page drops the "experimental" label (read 2026-12-26), but the 6.7 WebGPU page itself was not read.
 - 6.6 package numbers (Shader Graph 17.6, VFX Graph 17.6, Input System 1.20): summary only.
 - Parts of the 6.7 "What's new" page and release notes were not read in full.
 

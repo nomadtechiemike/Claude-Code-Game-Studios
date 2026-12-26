@@ -70,25 +70,30 @@ public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer
 
 ## MEDIUM RISK — Behavioral Changes
 
-### Addressables — Asset Loading Returns
-**Versions:** Unity 6.2+
+### Addressables — Handling Load Failures
+**Status: the earlier claim here was NOT confirmed.** This section used to say that
+from Unity 6.2 a failed load throws instead of returning null, and that `TryLoad`
+variants exist. On 2026-12-26 the Addressables 2.7.6 manual and changelog were
+read and mention neither a throw-by-default change nor any `TryLoad` API (the 6.2
+upgrade guide page could not be fetched, so that source is unchecked). Do not rely
+on the old claim.
 
-Asset loading failures now throw exceptions by default instead of returning null.
-Add proper exception handling or use `TryLoad` variants.
+What the docs do say: release the handle even when the operation fails.
+Check the handle's status rather than assuming a result.
 
 ```csharp
-// ❌ OLD: Silent null on failure
 var handle = Addressables.LoadAssetAsync<Sprite>("key");
-var sprite = handle.Result; // null if failed
-
-// ✅ NEW: Throws on failure, use try/catch or TryLoad
-try {
-    var handle = Addressables.LoadAssetAsync<Sprite>("key");
-    var sprite = await handle.Task;
-} catch (Exception e) {
-    Debug.LogError($"Failed to load: {e}");
+await handle.Task;
+if (handle.Status == AsyncOperationStatus.Succeeded) {
+    var sprite = handle.Result;
+} else {
+    Debug.LogError($"Failed to load: {handle.OperationException}");
 }
+// Release the handle when finished with it, also after a failure.
 ```
+
+Pattern written from general Addressables usage, not run here. Confirm against the
+package version your project uses.
 
 ---
 
@@ -125,8 +130,8 @@ UGUI still works but UI Toolkit is recommended for new projects.
 ## Platform-Specific Breaking Changes
 
 ### WebGL
-- **Unity 6.0+**: WebGPU is now the default (WebGL 2.0 fallback available)
-- Update shaders for WebGPU compatibility
+- **Unity 6.x**: WebGL2 is the default Web graphics API. WebGPU is opt-in (disable Auto Graphics API, add WebGPU to the list; the first API listed is the project default). Unity's 6.3 docs label WebGPU experimental and not recommended for production; the 6.7 comparison page drops that label. Checked 2026-12-26 against the 6.3 and 6.7 pages; 6.0 not checked.
+- Only if you opt in to WebGPU, update shaders for it
 
 ### Android
 - **Unity 6.0+**: Minimum API level raised to 24 (Android 7.0)
@@ -143,10 +148,10 @@ When upgrading from 2022 LTS to Unity 6.3 LTS:
 - [ ] Audit all DOTS/ECS code (complete rewrite likely needed)
 - [ ] Replace `Input` class with Input System package
 - [ ] Update custom render passes to RenderGraph API
-- [ ] Add exception handling to Addressables calls
+- [ ] Check `handle.Status` on Addressables loads and release handles after failures
 - [ ] Test physics behavior (solver iterations changed)
 - [ ] Consider migrating UGUI to UI Toolkit for new UI
-- [ ] Update WebGL shaders for WebGPU
+- [ ] If you opt in to WebGPU, update WebGL shaders for it
 - [ ] Verify minimum platform versions (Android/iOS)
 
 ---

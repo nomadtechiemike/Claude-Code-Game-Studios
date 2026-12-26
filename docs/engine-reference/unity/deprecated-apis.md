@@ -108,7 +108,7 @@ Format: **Don't use X** → **Use Y instead**
 ### WebGL
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
-| WebGL 1.0 | WebGL 2.0 or WebGPU | Unity 6+ defaults to WebGPU |
+| WebGL 1.0 | WebGL 2.0 (the default) or WebGPU (opt-in) | WebGL2 is the default Web graphics API in Unity 6.3 and 6.7 per Unity's docs; WebGPU must be added to the Graphics API list, and 6.3 still labels it experimental |
 
 ---
 
