@@ -230,4 +230,13 @@ executable not found]`. A build check that did not run is named in the report
 and leaves the launch in Batch 1 to carry the verdict; it never passes on its
 own.
 
+**Other platforms.** When `project.yaml` also sets `commands.build_<target>` keys
+(`build_windows`, `build_linux`...), run each the same way and report one line per
+target: `Build check (windows): PASS — [command] exit 0`. A target the editor
+cannot build (its platform support is not installed; `project-coherence.sh` says
+so) is `NOT RUN — platform support missing`, never a pass and never skipped
+silently. A `commands.run_<target>` is launched only when its target is this
+machine's OS; for any other, record `NOT RUN — built for <target>, this machine is
+<os>`.
+
 ---

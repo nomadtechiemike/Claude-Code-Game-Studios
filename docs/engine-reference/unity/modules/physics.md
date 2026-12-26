@@ -2,17 +2,14 @@
 
 **Last verified:** 2026-02-13
 
-> **6.7 check (2026-12-26):** The claim below that Unity uses **PhysX 5.1** is not confirmed: Unity's 6.7 physics pages say only "an integration of the Nvidia PhysX engine" and give no version. Do not quote a PhysX version. Unity Physics (the DOTS package) is a Core package in 6.7. 6.5 and 6.7 changed 2D physics (Physics Core 2D, `com.unity.2d.physics`); see `changes-6.4-to-6.7.md`. The rest of this file was not re-checked.
+> **6.7 check (2026-12-26):** The claim below that Unity uses **PhysX 5.1** is WRONG for the editor tested. Unity's 6.7 physics pages say only "an integration of the Nvidia PhysX engine" with no version, but the editor log of 6000.7.1f1 (Linux, 2026-12-26) prints `[Physics::Module] Name: PhysX`, `SDK Version: 4.1.2`, `Integration Version: 1.0.0`. Quote 4.1.2 for 6000.7.1f1 and say where it came from. Unity Physics (the DOTS package) is a Core package in 6.7. 6.5 and 6.7 changed 2D physics (Physics Core 2D, `com.unity.2d.physics`); see `changes-6.4-to-6.7.md`. The rest of this file was not re-checked.
 **Knowledge Gap:** Unity 6 physics improvements, solver changes
 
 ---
 
 ## Overview
 
-Unity 6.3 is said to use **PhysX 5.1** (version claim unconfirmed, see the note at the top; improved from PhysX 4.x in 2022 LTS):
-- Better solver stability
-- Improved performance
-- Enhanced collision detection
+Unity 6.3 was said to use **PhysX 5.1**; the editor log of 6000.7.1f1 reports PhysX SDK 4.1.2 (see the note at the top). Not checked on 6.3 itself. The bullets that used to follow (better solver stability, improved performance, enhanced collision detection) were unsourced and are removed.
 
 ---
 

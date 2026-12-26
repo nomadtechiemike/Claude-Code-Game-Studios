@@ -110,7 +110,9 @@ Fixture defaults.
 4. Routing: `.cs` → unity-specialist, `.shader`/`.shadergraph` → unity-shader-specialist,
    `.unity`/`.prefab` → unity-specialist, `.uxml`/`.uss` → unity-ui-specialist
 5. `rendering: URP`, `physics: PhysX` written directly — no shape question
-6. `commands.build` target is asked (no hardcoded `StandaloneLinux64`);
+6. `commands.build` target is asked (no hardcoded `StandaloneLinux64`); when the answer
+   names more than one platform, the others are written as `commands.build_<target>` and
+   `commands.run_<target>` pairs, not as a second value in `commands.build`;
    `naming.constants` carries the `# UNVERIFIED` comment
 7. No Unity project is scaffolded; the user is told to create it in Unity Hub
 

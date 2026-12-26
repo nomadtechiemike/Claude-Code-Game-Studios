@@ -1879,6 +1879,7 @@ keys are inside the locked file, not a local override).
 | `build` | Full project build for CI or release. `/smoke-check` runs it only as the WAIVED-path build check when `commands.smoke` is unset; `project-coherence.sh` (which `/smoke-check` runs first) checks the export preset it names, and `/launch-checklist` only asks whether the build produces a valid artifact. |
 | `test` | Run the full test suite. Run by `/smoke-check` and, narrowed to the affected suite, by `/hotfix`, `/bug-report` (verify mode) and `/day-one-patch`; `project-coherence.sh` checks the runner it names. `/regression-suite` does **not** run it. |
 | `run` | Launch the **game** windowed at a fixed resolution — not the editor. Used by `/dev-story` Phase 6 step 4 to observe the feature and retain a screenshot; see `.claude/docs/run-and-observe.md` for the per-engine capture flags that are appended to it. |
+| `build_<target>`, `run_<target>` | Optional extra platforms, one pair per target, lowercase (`build_windows`, `run_windows`). `build` and `run` stay the primary target. `/smoke-check` also runs each `build_<target>` it can; `project-coherence.sh` checks a Unity target's platform support is installed. See `.claude/skills/setup-engine/references/5.5-project-yaml.md`. |
 | `smoke` | Minimal "does it boot?" check. Run by `/dev-story` as the Unity parse check (Phase 6 step 2), and by `/smoke-check` as the build check when `qa.level: minimal` waives tests. |
 
 ---
@@ -2557,6 +2558,7 @@ commands:                    # simple string OR OS-aware map per command
   test: "godot --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode"
   run: "godot --path . --windowed --resolution 1280x720"
   smoke: "godot --headless --quit-after 5"
+  # more platforms: build_windows / run_windows, build_linux / run_linux ... (optional)
 
 features:
   session_state: on          # off | on

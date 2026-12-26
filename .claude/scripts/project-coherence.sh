@@ -67,6 +67,15 @@ yaml_block_value() {
   ' project.yaml 2>/dev/null
 }
 
+# Every key under a named top-level block of project.yaml, one per line.
+yaml_block_keys() {
+  awk -v b="$1" '
+    $0 ~ "^"b":" { inb=1; next }
+    inb && /^[a-zA-Z_]/ { inb=0 }
+    inb && /^[[:space:]]+[A-Za-z0-9_]+:/ { k=$1; sub(":.*","",k); print k }
+  ' project.yaml 2>/dev/null
+}
+
 summarise() {
   say ""
   say "checked $CHECKED · differs $DIFFERS · not checked $SKIPPED"
@@ -351,6 +360,42 @@ else
       differs "commands.test is '$TEST_CMD' but '$RUNNER' does not exist, so this command cannot run as written.$HINT"
     fi
   fi
+fi
+
+# --- 7. Unity: the platform support each build target needs is installed ------
+# commands.build and every commands.build_<target> may name a -buildTarget. The
+# editor builds only the platforms whose support folder sits under
+# <Editor>/Data/PlaybackEngines (macOS: next to Unity.app). Without it the build
+# exits 1 and logs "Error building player because build target was unsupported"
+# (seen on 6000.7.1f1 building win64 with only Linux and Web support installed).
+# Only folders whose names were confirmed are checked; other targets are named
+# as not checked rather than guessed.
+if [ "$ENGINE_LC" = unity ]; then
+  PE=""
+  if [ -n "$UEXE" ] && [ -x "$UEXE" ]; then
+    case "$(uname -s)" in
+      Darwin) PE="$(dirname "$UEXE")/../../../PlaybackEngines" ;;
+      *)      PE="$(dirname "$UEXE")/Data/PlaybackEngines" ;;
+    esac
+  fi
+  for K in $(yaml_block_keys commands | grep -E '^build(_|$)'); do
+    V="$(yaml_block_value commands "$K")"
+    T="$(printf '%s' "$V" | grep -oE -- '-buildTarget[[:space:]]+[A-Za-z0-9]+' | awk '{print tolower($2)}' | head -1)"
+    [ -z "$T" ] && continue
+    case "$T" in
+      win|win64|standalonewindows|standalonewindows64) NEED=WindowsStandaloneSupport ;;
+      linux64|standalonelinux64)                       NEED=LinuxStandaloneSupport ;;
+      webgl)                                           NEED=WebGLSupport ;;
+      *) skipped "commands.$K builds target '$T' — this check does not know that platform's support folder, so it did not look"; continue ;;
+    esac
+    if [ -z "$PE" ]; then
+      skipped "commands.$K builds target '$T' — no Unity editor found to look for $NEED in"
+    elif [ -n "$(find "$PE" -maxdepth 1 -iname "$NEED" 2>/dev/null)" ]; then
+      match "commands.$K target '$T': $NEED is installed"
+    else
+      differs "commands.$K builds target '$T' but $PE has no $NEED, so this editor cannot build it: the build exits 1 and logs 'Error building player because build target was unsupported'. Install that platform's module in Unity Hub."
+    fi
+  done
 fi
 
 summarise
